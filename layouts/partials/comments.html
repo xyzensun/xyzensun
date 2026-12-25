@@ -1,0 +1,48 @@
+{{- if and .IsPage (eq .Section "posts") }}
+<div id="post-comments" class="giscus"></div>
+<script>
+    (() => {
+        const root = document.documentElement;
+        const comments = document.getElementById('post-comments');
+        const giscusOrigin = 'https://giscus.app';
+        const currentTheme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+        const client = document.createElement('script');
+        client.src = '/giscus/client.js';
+        client.async = true;
+        client.crossOrigin = 'anonymous';
+        Object.assign(client.dataset, {
+            repo: 'xyzensun/xyzensun',
+            repoId: 'R_kgDOP8jKdw',
+            category: 'Announcements',
+            categoryId: 'DIC_kwDOP8jKd84DOGzN',
+            mapping: 'pathname',
+            strict: '1',
+            reactionsEnabled: '1',
+            emitMetadata: '0',
+            inputPosition: 'top',
+            theme: currentTheme(),
+            lang: 'zh-CN',
+            loading: 'lazy',
+        });
+
+        const syncTheme = () => {
+            const theme = currentTheme();
+            client.dataset.theme = theme;
+            const frame = comments.querySelector('.giscus-frame');
+            frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, giscusOrigin);
+        };
+
+        new MutationObserver(syncTheme).observe(root, {
+            attributes: true,
+            attributeFilter: ['data-theme'],
+        });
+
+        // iframe 懒加载期间可能切换过主题, 加载完成后再同步一次.
+        comments.addEventListener('load', (event) => {
+            if (event.target.matches('iframe.giscus-frame')) syncTheme();
+        }, true);
+
+        comments.after(client);
+    })();
+</script>
+{{- end }}

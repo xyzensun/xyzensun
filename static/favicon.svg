@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges">
+  <title>眯着眼睛的奶牛猫</title>
+  <path fill="#211e21" d="M4 1h4v1h2v1h2v1h8V3h2V2h2V1h4v1h1v8h-1v1h1v2h1v3h1v2h-1v1h2v2h-2v1h1v2h-3v2h-3v2h-3v1h-3v1h-6v-1h-3v-1H7v-2H4v-2H1v-2h1v-1H0v-2h2v-1H1v-2h1v-3h1v-2h1v-1H3V2h1Z"/>
+  <path fill="#504c50" d="M4 3h1V2h3v1h2v1h2v1h8V4h2V3h2V2h3v1h1v6h-1v3h1v2h1v3h1v1h-2v1h1v1h2v1h-3v1h1v1h-3v2H6v-2H3v-1h1v-1H1v-1h2v-1h1v-1H2v-1h1v-3h1v-2h1V9H4Z"/>
+  <path fill="#322f34" d="M8 5h4v1h8V5h4v5h2v2h-5v2h-8v-1H8v-2H6V9h2Z"/>
+  <path fill="#fdf8ef" d="M18 9h1v3h1v4h2v1h2v2h2v2h1v1h-1v1h1v2h-3v2h-3v1h-3v1h-5v-1h-2v-1H8v-2H5v-1h2v-2H6v-1h3v-1h2v-1h2v-1h2v-1h1v-4h1v-2h1Z"/>
+  <path fill="#ddd3c9" d="M5 24h3v1h2v1h2v1h2v1h4v-1h3v-1h2v-1h1v-2h1v-2h2v1h-1v1h1v2h-3v2h-3v1h-3v1h-5v-1h-2v-1H8v-2H5Z"/>
+  <path fill="#bd8b83" d="M5 4h2v1h1v1h1v1H7v1H6v1H5ZM27 4h-2v1h-1v1h-1v1h2v1h1v1h1ZM16 18h3v1h-3Z"/>
+  <path fill="#171417" d="M8 14h2v1h5v1h-6v-1H8ZM26 14h-2v1h-3v1h4v-1h1Z"/>
+  <path fill="#835d54" d="M17 19h1v1h-1Z"/>
+  <path fill="#987972" d="M15 20h2v1h-2ZM18 20h2v1h-2Z"/>
+</svg>

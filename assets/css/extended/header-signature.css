@@ -1,0 +1,5 @@
+.logo .nav-signature {
+    color: var(--secondary);
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 17px;    font-weight: 400;
+}

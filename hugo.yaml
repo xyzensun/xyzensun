@@ -1,0 +1,132 @@
+baseURL: "https://xyzen.de"
+defaultContentLanguage: zh-cn
+locale: "zh-CN"
+title: "Xyzen | 一个普通人的独白"
+
+# 需要时手动升级主题: hugo mod get -u github.com/adityatelange/hugo-PaperMod && go mod tidy
+module:
+  imports:
+    - path: github.com/adityatelange/hugo-PaperMod
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+
+caches:
+  images:
+    dir: :cacheDir/images
+
+# 首页额外输出 index.json, 供主题的站内搜索读取
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+# 允许在 Markdown 中嵌入 HTML 和 script
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+# 优化生成的 HTML
+minify:
+  disableXML: true
+  minifyOutput: true
+
+# PaperMod 配置
+params:
+  env: production
+  title: "Xyzen | 一个普通人的独白"
+  description: 一个普通人。
+  keywords: [博客, 技术, 生活]
+  author: Xyzen
+  assets:
+    favicon: favicon.svg
+    favicon16x16: favicon-16x16.png
+    favicon32x32: favicon-32x32.png
+    apple_touch_icon: apple-touch-icon.png
+    theme_color: "#14243a"
+  # 导航保留短站名, 避免完整标题与签名挤在一起
+  label:
+    text: "Xyzen"
+    icon: favicon.svg
+    iconHeight: 30
+    signature: "人间有味是清欢"
+  # 默认主题颜色
+  defaultTheme: auto
+  # 禁用主题切换
+  disableThemeToggle: false
+
+  # 文章页展示项
+  comments: true
+  ShowBreadCrumbs: true
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowToc: true
+  TocOpen: false
+  UseHugoToc: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowShareButtons: true
+  ShareButtons: [x, telegram, whatsapp, linkedin]
+
+  # 封面图: 在文章 front matter 写 cover.image 指向文章同目录图片, 不配置则不显示
+  cover:
+    responsiveImages: true
+    linkFullImages: true
+
+  # RSS 输出文章全文
+  ShowFullTextinRSS: true
+
+  # 日期显示格式, 使用 Go 时间布局语法
+  DateFormat: "2006-01-02"
+
+
+  # 结构化数据中的作者信息
+  schema:
+    publisherType: Person
+    sameAs:
+      - "https://github.com/xyzensun"
+
+  # 站内搜索索引字段与结果数
+  search:
+    fields: [title, tags, summary, content]
+    limit: 20
+    fuzzy: true
+
+  # 首页配置
+  homeInfoParams:
+    Title: "你好"
+    Content: "Welcome to my site"
+
+  # 社交图标
+  socialIcons:
+    - name: github
+      url: "https://github.com/xyzensun"
+    - name: rss
+      url: "https://xyzen.de/index.xml"
+
+# 菜单配置
+menu:
+  main:
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 5
+    - identifier: about
+      name: 关于我
+      url: /about/
+      weight: 10
+    - identifier: categories
+      name: 分类
+      url: /categories/
+      weight: 20
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 30
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 40

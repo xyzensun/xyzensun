@@ -1,0 +1,205 @@
+/* 搜索按钮与悬浮窗, 放在主题样式之后以覆盖默认搜索页样式 */
+
+/* 导航栏右侧的放大镜按钮 */
+.search-btn-container {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.search-btn:hover {
+    background: var(--tertiary);
+}
+
+.search-btn:active {
+    transform: scale(0.92);
+}
+
+.search-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+/* 遮罩层, 默认隐藏; 通过 .open 显示 */
+.search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 12vh 16px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.search-modal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, visibility 0s;
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    max-height: calc(100vh - 12vh - 16px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--theme);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+    transform: translateY(-8px);
+    transition: transform 0.2s ease;
+}
+
+.search-modal.open .search-container {
+    transform: translateY(0);
+}
+
+/* 输入框与关闭按钮 */
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-header input {
+    flex: 1;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.search-header input::-webkit-search-cancel-button,
+.search-header input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.search-close:hover {
+    opacity: 0.6;
+}
+
+/* 结果列表, 复用主题的 .searchResults li 卡片样式 */
+.search-results {
+    flex: 1;
+    margin: 0;
+    padding: 8px 12px 12px;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+.search-results:empty {
+    display: none;
+}
+
+.search-results li {
+    padding: 8px 12px;
+    font-weight: normal;
+    box-shadow: none;
+    transform: none;
+}
+
+.search-results li:hover,
+.search-results li:focus-within {
+    transform: none;
+    border-color: var(--secondary);
+}
+
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: var(--tertiary);
+    border-radius: 3px;
+}
+
+/* 底部快捷键提示 */
+.search-footer {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.search-tips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.search-tips kbd {
+    display: inline-block;
+    min-width: 18px;
+    margin-right: 2px;
+    padding: 1px 5px;
+    border: 1px solid var(--tertiary);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .search-modal {
+        padding-top: 8vh;
+    }
+
+    .search-footer {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion) {
+    .search-modal,
+    .search-container,
+    .search-btn {
+        transition: none;
+    }
+}
